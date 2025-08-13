@@ -29,7 +29,8 @@ import type { RefinePromptInput } from '@/ai/flows/refine-prompt';
 import { useEffect } from 'react';
 
 const generateSchema = z.object({
-  topic: z.string().min(2, { message: 'Topic must be at least 2 characters.' }),
+  socialNetwork: z.string({ required_error: 'Please select a social network.' }),
+  communityType: z.string().min(2, { message: 'Community type must be at least 2 characters.' }),
   tone: z.string({ required_error: 'Please select a tone.' }),
   style: z.string({ required_error: 'Please select a style.' }),
   length: z.string({ required_error: 'Please select a length.' }),
@@ -37,6 +38,8 @@ const generateSchema = z.object({
 
 const refineSchema = z.object({
   prompt: z.string().min(10, { message: 'Prompt must be at least 10 characters.' }),
+  socialNetwork: z.string().optional(),
+  communityType: z.string().optional(),
   tone: z.string().optional(),
   style: z.string().optional(),
   length: z.string().optional(),
@@ -52,7 +55,7 @@ interface PromptFormProps {
 export function PromptForm({ onGenerate, onRefine, isLoading, promptToRefine }: PromptFormProps) {
   const generateForm = useForm<z.infer<typeof generateSchema>>({
     resolver: zodResolver(generateSchema),
-    defaultValues: { topic: '', tone: 'Informative', style: 'Question', length: 'Medium' },
+    defaultValues: { socialNetwork: 'X', communityType: '', tone: 'Informative', style: 'Question', length: 'Medium' },
   });
 
   const refineForm = useForm<z.infer<typeof refineSchema>>({
@@ -66,6 +69,7 @@ export function PromptForm({ onGenerate, onRefine, isLoading, promptToRefine }: 
     }
   }, [promptToRefine, refineForm]);
 
+  const socialNetworks = ['X', 'Instagram', 'Facebook', 'LinkedIn', 'TikTok', 'Pinterest'];
   const tones = ['Informative', 'Humorous', 'Persuasive', 'Casual', 'Professional', 'Engaging'];
   const styles = ['Question', 'Statement', 'Scenario', 'Listicle', 'Story'];
   const lengths = ['Short', 'Medium', 'Long'];
@@ -88,19 +92,24 @@ export function PromptForm({ onGenerate, onRefine, isLoading, promptToRefine }: 
           <TabsContent value="generate" className="pt-4">
             <Form {...generateForm}>
               <form onSubmit={generateForm.handleSubmit(onGenerate)} className="space-y-6">
-                <FormField
-                  control={generateForm.control}
-                  name="topic"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Topic</FormLabel>
-                      <FormControl>
-                        <Input placeholder="e.g., The future of social media" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <FormField control={generateForm.control} name="socialNetwork" render={({ field }) => (
+                        <FormItem><FormLabel>Social Network</FormLabel><Select onValueChange={field.onChange} defaultValue={field.value}><FormControl><SelectTrigger><SelectValue placeholder="Select a network" /></SelectTrigger></FormControl><SelectContent>{socialNetworks.map(n => <SelectItem key={n} value={n}>{n}</SelectItem>)}</SelectContent></Select><FormMessage /></FormItem>
+                    )} />
+                    <FormField
+                    control={generateForm.control}
+                    name="communityType"
+                    render={({ field }) => (
+                        <FormItem>
+                        <FormLabel>Community Type</FormLabel>
+                        <FormControl>
+                            <Input placeholder="e.g., Web3 Developers" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                    />
+                </div>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                   <FormField control={generateForm.control} name="tone" render={({ field }) => (
                     <FormItem><FormLabel>Tone</FormLabel><Select onValueChange={field.onChange} defaultValue={field.value}><FormControl><SelectTrigger><SelectValue placeholder="Select a tone" /></SelectTrigger></FormControl><SelectContent>{tones.map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}</SelectContent></Select><FormMessage /></FormItem>
@@ -109,7 +118,7 @@ export function PromptForm({ onGenerate, onRefine, isLoading, promptToRefine }: 
                     <FormItem><FormLabel>Style</FormLabel><Select onValueChange={field.onChange} defaultValue={field.value}><FormControl><SelectTrigger><SelectValue placeholder="Select a style" /></SelectTrigger></FormControl><SelectContent>{styles.map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent></Select><FormMessage /></FormItem>
                   )} />
                   <FormField control={generateForm.control} name="length" render={({ field }) => (
-                    <FormItem><FormLabel>Length</FormLabel><Select onValuechange={field.onChange} defaultValue={field.value}><FormControl><SelectTrigger><SelectValue placeholder="Select a length" /></SelectTrigger></FormControl><SelectContent>{lengths.map(l => <SelectItem key={l} value={l}>{l}</SelectItem>)}</SelectContent></Select><FormMessage /></FormItem>
+                    <FormItem><FormLabel>Length</FormLabel><Select onValueChange={field.onChange} defaultValue={field.value}><FormControl><SelectTrigger><SelectValue placeholder="Select a length" /></SelectTrigger></FormControl><SelectContent>{lengths.map(l => <SelectItem key={l} value={l}>{l}</SelectItem>)}</SelectContent></Select><FormMessage /></FormItem>
                   )} />
                 </div>
                 <Button type="submit" className="w-full" disabled={isLoading}>
@@ -125,6 +134,24 @@ export function PromptForm({ onGenerate, onRefine, isLoading, promptToRefine }: 
                 <FormField control={refineForm.control} name="prompt" render={({ field }) => (
                   <FormItem><FormLabel>Prompt to Refine</FormLabel><FormControl><Textarea placeholder="Paste a prompt here or generate one first." className="min-h-[120px] font-code" {...field} /></FormControl><FormMessage /></FormItem>
                 )} />
+                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <FormField control={refineForm.control} name="socialNetwork" render={({ field }) => (
+                        <FormItem><FormLabel>Social Network (Optional)</FormLabel><Select onValueChange={field.onChange}><FormControl><SelectTrigger><SelectValue placeholder="Select a network" /></SelectTrigger></FormControl><SelectContent>{socialNetworks.map(n => <SelectItem key={n} value={n}>{n}</SelectItem>)}</SelectContent></Select><FormMessage /></FormItem>
+                    )} />
+                    <FormField
+                    control={refineForm.control}
+                    name="communityType"
+                    render={({ field }) => (
+                        <FormItem>
+                        <FormLabel>Community Type (Optional)</FormLabel>
+                        <FormControl>
+                            <Input placeholder="e.g., Web3 Developers" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                    />
+                </div>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                     <FormField control={refineForm.control} name="tone" render={({ field }) => (
                       <FormItem><FormLabel>Tone (Optional)</FormLabel><Select onValueChange={field.onChange}><FormControl><SelectTrigger><SelectValue placeholder="Select a tone" /></SelectTrigger></FormControl><SelectContent>{tones.map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}</SelectContent></Select><FormMessage /></FormItem>

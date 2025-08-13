@@ -13,6 +13,8 @@ import {z} from 'genkit';
 
 const RefinePromptInputSchema = z.object({
   prompt: z.string().describe('The prompt to be refined.'),
+  socialNetwork: z.string().optional().describe('The social network for which to refine the prompt.'),
+  communityType: z.string().optional().describe('The community type for which to refine the prompt.'),
   tone: z.string().optional().describe('The desired tone of the refined prompt (e.g., professional, casual, humorous).'),
   style: z.string().optional().describe('The desired style of the refined prompt (e.g., persuasive, informative, engaging).'),
   length: z.string().optional().describe('The desired length of the refined prompt (e.g., short, medium, long).'),
@@ -34,12 +36,14 @@ const refinePromptPrompt = ai.definePrompt({
   output: {schema: RefinePromptOutputSchema},
   prompt: `You are an AI prompt optimizer designed to refine prompts for maximum engagement on social networks.
 
-  Given the following prompt, refine it based on the specified tone, style, and length to make it more effective and engaging for users of social networks.
+  Given the following prompt, refine it based on the specified criteria to make it more effective and engaging for users of social networks.
 
   Original Prompt: {{{prompt}}}
-  Tone: {{{tone}}}
-  Style: {{{style}}}
-  Length: {{{length}}}
+  {{#if socialNetwork}}Social Network: {{{socialNetwork}}}{{/if}}
+  {{#if communityType}}Community Type: {{{communityType}}}{{/if}}
+  {{#if tone}}Tone: {{{tone}}}{{/if}}
+  {{#if style}}Style: {{{style}}}{{/if}}
+  {{#if length}}Length: {{{length}}}{{/if}}
 
   Refined Prompt:`,
 });

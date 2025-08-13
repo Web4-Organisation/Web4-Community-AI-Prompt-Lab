@@ -11,7 +11,8 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const GeneratePromptInputSchema = z.object({
-  topic: z.string().describe('The topic of the prompt.'),
+  socialNetwork: z.string().describe('The social network for which to generate a prompt (e.g., X, Instagram, Facebook).'),
+  communityType: z.string().describe('The type of community the prompt is for (e.g., Web3, Gaming, Marketing).'),
   tone: z.string().describe('The tone of the prompt (e.g., informative, humorous, persuasive).'),
   style: z.string().describe('The style of the prompt (e.g., question, statement, scenario).'),
   length: z.string().describe('The desired length of the prompt (e.g., short, medium, long).'),
@@ -35,12 +36,13 @@ const prompt = ai.definePrompt({
 
   Generate a prompt based on the following criteria:
 
-  Topic: {{{topic}}}
+  Social Network: {{{socialNetwork}}}
+  Community Type: {{{communityType}}}
   Tone: {{{tone}}}
   Style: {{{style}}}
   Length: {{{length}}}
 
-  The generated prompt should be suitable for community owners to engage their audience on social networks.
+  The generated prompt should be suitable for community owners to engage their audience on the specified social network.
   Make it creative and exciting for the user.
   Do not include any prefix or suffix.
   Do not surround the generated prompt in quotation marks.
