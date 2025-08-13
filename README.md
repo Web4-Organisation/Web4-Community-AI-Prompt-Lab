@@ -2,6 +2,9 @@
 
 Web4 Community AI Prompt Lab is an AI-powered prompt engineering studio designed for community owners and creators. Built with Next.js and leveraging cutting-edge AI, it provides a seamless experience for generating and refining high-quality prompts for social networks powered by Linkspreed and Web4.
 
+<img width="1859" height="799" alt="image" src="https://github.com/user-attachments/assets/35035fae-af83-4055-826e-f6d5c159b5ea" />
+
+
 ## Features
 
 - **AI Prompt Generation**: Create engaging prompts by specifying topic, tone, style, and length.
