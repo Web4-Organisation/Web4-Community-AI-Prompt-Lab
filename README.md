@@ -1,6 +1,6 @@
-# PromptForge
+# Web4 Community AI Prompt Lab
 
-PromptForge is an AI-powered prompt engineering studio designed for community owners and creators. Built with Next.js and leveraging cutting-edge AI, it provides a seamless experience for generating and refining high-quality prompts for social networks powered by Linkspreed and Web4.
+Web4 Community AI Prompt Lab is an AI-powered prompt engineering studio designed for community owners and creators. Built with Next.js and leveraging cutting-edge AI, it provides a seamless experience for generating and refining high-quality prompts for social networks powered by Linkspreed and Web4.
 
 ## Features
 

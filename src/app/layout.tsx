@@ -16,7 +16,7 @@ const fontMono = Source_Code_Pro({
 });
 
 export const metadata: Metadata = {
-  title: 'PromptForge',
+  title: 'Web4 Community AI Prompt Lab',
   description: 'AI-powered prompt generation for Linkspreed and Web4',
 };
 

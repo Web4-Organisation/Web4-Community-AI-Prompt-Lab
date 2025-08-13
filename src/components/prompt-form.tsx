@@ -77,7 +77,7 @@ export function PromptForm({ onGenerate, onRefine, isLoading, promptToRefine }: 
   return (
     <Card className="shadow-lg">
       <CardHeader>
-        <CardTitle>Prompt Lab</CardTitle>
+        <CardTitle>Web4 Community AI Prompt Lab</CardTitle>
         <CardDescription>
           Craft the perfect prompt for your social network.
         </CardDescription>
@@ -118,7 +118,7 @@ export function PromptForm({ onGenerate, onRefine, isLoading, promptToRefine }: 
                     <FormItem><FormLabel>Style</FormLabel><Select onValueChange={field.onChange} defaultValue={field.value}><FormControl><SelectTrigger><SelectValue placeholder="Select a style" /></SelectTrigger></FormControl><SelectContent>{styles.map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent></Select><FormMessage /></FormItem>
                   )} />
                   <FormField control={generateForm.control} name="length" render={({ field }) => (
-                    <FormItem><FormLabel>Length</FormLabel><Select onValueChange={field.onChange} defaultValue={field.value}><FormControl><SelectTrigger><SelectValue placeholder="Select a length" /></SelectTrigger></FormControl><SelectContent>{lengths.map(l => <SelectItem key={l} value={l}>{l}</SelectItem>)}</SelectContent></Select><FormMessage /></FormItem>
+                    <FormItem><FormLabel>Length</FormLabel><Select onValuechange={field.onChange} defaultValue={field.value}><FormControl><SelectTrigger><SelectValue placeholder="Select a length" /></SelectTrigger></FormControl><SelectContent>{lengths.map(l => <SelectItem key={l} value={l}>{l}</SelectItem>)}</SelectContent></Select><FormMessage /></FormItem>
                   )} />
                 </div>
                 <Button type="submit" className="w-full" disabled={isLoading}>
