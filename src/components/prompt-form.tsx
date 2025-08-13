@@ -55,7 +55,7 @@ interface PromptFormProps {
 export function PromptForm({ onGenerate, onRefine, isLoading, promptToRefine }: PromptFormProps) {
   const generateForm = useForm<z.infer<typeof generateSchema>>({
     resolver: zodResolver(generateSchema),
-    defaultValues: { socialNetwork: 'X', communityType: '', tone: 'Informative', style: 'Question', length: 'Medium' },
+    defaultValues: { socialNetwork: 'Web4 Classic', communityType: '', tone: 'Informative', style: 'Question', length: 'Medium' },
   });
 
   const refineForm = useForm<z.infer<typeof refineSchema>>({
@@ -69,7 +69,7 @@ export function PromptForm({ onGenerate, onRefine, isLoading, promptToRefine }: 
     }
   }, [promptToRefine, refineForm]);
 
-  const socialNetworks = ['X', 'Instagram', 'Facebook', 'LinkedIn', 'TikTok', 'Pinterest'];
+  const socialNetworks = ['Web4 Classic', 'Web4 Lite'];
   const tones = ['Informative', 'Humorous', 'Persuasive', 'Casual', 'Professional', 'Engaging'];
   const styles = ['Question', 'Statement', 'Scenario', 'Listicle', 'Story'];
   const lengths = ['Short', 'Medium', 'Long'];
