@@ -1,7 +1,7 @@
 'use server';
 
 /**
- * @fileOverview AI agent to refine existing prompts for better engagement and compatibility on Linkspreed.
+ * @fileOverview AI agent to refine existing prompts for better engagement on social networks.
  *
  * - refinePrompt - A function that refines a given prompt using AI.
  * - RefinePromptInput - The input type for the refinePrompt function.
@@ -32,16 +32,16 @@ const refinePromptPrompt = ai.definePrompt({
   name: 'refinePromptPrompt',
   input: {schema: RefinePromptInputSchema},
   output: {schema: RefinePromptOutputSchema},
-  prompt: `You are an AI prompt optimizer designed to refine prompts for maximum engagement and compatibility on social networks like Linkspreed.
+  prompt: `You are an AI prompt optimizer designed to refine prompts for maximum engagement on social networks.
 
-  Given the following prompt, refine it based on the specified tone, style, and length to make it more effective and engaging for users of Web4 social networks.
+  Given the following prompt, refine it based on the specified tone, style, and length to make it more effective and engaging for users of social networks.
 
   Original Prompt: {{{prompt}}}
   Tone: {{{tone}}}
   Style: {{{style}}}
   Length: {{{length}}}
 
-  Refined Prompt:`, // The actual refined prompt will be generated here
+  Refined Prompt:`,
 });
 
 const refinePromptFlow = ai.defineFlow(

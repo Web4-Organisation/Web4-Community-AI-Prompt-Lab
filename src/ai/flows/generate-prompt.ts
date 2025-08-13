@@ -31,7 +31,7 @@ const prompt = ai.definePrompt({
   name: 'generatePromptPrompt',
   input: {schema: GeneratePromptInputSchema},
   output: {schema: GeneratePromptOutputSchema},
-  prompt: `You are an AI prompt generator for a Web4 social network.
+  prompt: `You are an AI prompt generator for social networks.
 
   Generate a prompt based on the following criteria:
 
@@ -40,7 +40,7 @@ const prompt = ai.definePrompt({
   Style: {{{style}}}
   Length: {{{length}}}
 
-  The generated prompt should be suitable for community owners to engage their audience on a Web4 social network.
+  The generated prompt should be suitable for community owners to engage their audience on social networks.
   Make it creative and exciting for the user.
   Do not include any prefix or suffix.
   Do not surround the generated prompt in quotation marks.

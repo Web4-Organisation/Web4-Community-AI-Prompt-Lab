@@ -73,9 +73,9 @@ export function PromptForm({ onGenerate, onRefine, isLoading, promptToRefine }: 
   return (
     <Card className="shadow-lg">
       <CardHeader>
-        <CardTitle>Prompt Studio</CardTitle>
+        <CardTitle>Prompt Lab</CardTitle>
         <CardDescription>
-          Craft the perfect prompt for your community.
+          Craft the perfect prompt for your social network.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -95,7 +95,7 @@ export function PromptForm({ onGenerate, onRefine, isLoading, promptToRefine }: 
                     <FormItem>
                       <FormLabel>Topic</FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g., The future of decentralized social media" {...field} />
+                        <Input placeholder="e.g., The future of social media" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
